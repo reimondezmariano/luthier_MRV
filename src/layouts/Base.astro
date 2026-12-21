@@ -1,0 +1,27 @@
+---
+import '../styles/global.css';
+import site from '../data/site.json';
+import Nav from '../components/Nav.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+import { t, type Lang } from '../lib/i18n';
+interface Props { lang: Lang; title: string; alt?: string; description?: string }
+const { lang, title, alt, description } = Astro.props;
+const fullTitle = title === site.name ? title : `${title} · ${site.name}`;
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description ?? t(lang, 'home.tagline')} />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500&display=swap" />
+</head>
+<body>
+  <Nav lang={lang} alt={alt} />
+  <main><slot /></main>
+  <footer><div class="wrap">© {new Date().getFullYear()} {site.name} · {t(lang, 'footer.rights')}</div></footer>
+  <WhatsAppButton lang={lang} />
+</body>
+</html>

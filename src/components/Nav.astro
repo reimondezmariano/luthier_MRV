@@ -1,0 +1,26 @@
+---
+import site from '../data/site.json';
+import { t, localePath, otherLang, type Lang } from '../lib/i18n';
+interface Props { lang: Lang; alt?: string }
+const { lang, alt } = Astro.props;
+const other = otherLang(lang);
+const items = [['', 'nav.home'], ['proyectos/', 'nav.projects'], ['blog/', 'nav.blog'], ['contacto/', 'nav.contact']];
+---
+<header>
+  <nav class="wrap">
+    <a class="brand" href={localePath(lang)}>{site.name}</a>
+    <ul>
+      {items.map(([p, k]) => <li><a href={localePath(lang, p)}>{t(lang, k)}</a></li>)}
+      <li><a class="lang" href={alt ?? localePath(other)} hreflang={other}>{t(lang, 'lang.other')}</a></li>
+    </ul>
+  </nav>
+</header>
+<style>
+  header { border-bottom: 1px solid var(--line); background: var(--bg); position: sticky; top: 0; z-index: 10; }
+  nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1.5rem; padding: 1rem 0; }
+  .brand { font-family: var(--serif); font-size: 1.5rem; color: var(--ink); text-decoration: none; font-weight: 600; }
+  ul { display: flex; flex-wrap: wrap; gap: 1.2rem; list-style: none; margin: 0; padding: 0; }
+  ul a { color: var(--ink); text-decoration: none; text-transform: uppercase; font-size: .75rem; letter-spacing: .14em; }
+  ul a:hover { color: var(--accent); }
+  .lang { color: var(--muted); }
+</style>

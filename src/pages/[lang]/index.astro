@@ -1,0 +1,10 @@
+---
+import Base from '../../layouts/Base.astro';
+import site from '../../data/site.json';
+import { langs, t, type Lang } from '../../lib/i18n';
+export function getStaticPaths() { return langs.map((lang) => ({ params: { lang } })); }
+const lang = Astro.params.lang as Lang;
+---
+<Base lang={lang} title={site.name}>
+  <section class="wrap"><h1>{t(lang, 'home.tagline')}</h1></section>
+</Base>
