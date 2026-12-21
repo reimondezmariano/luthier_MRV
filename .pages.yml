@@ -1,0 +1,64 @@
+# Configuración de Pages CMS (https://pagescms.org): editor web del contenido.
+media:
+  input: src/assets
+  output: ../../../assets
+
+content:
+  - name: proyectos-es
+    label: Proyectos (Español)
+    type: collection
+    path: src/content/proyectos/es
+    filename: '{fields.traduccion}.md'
+    view: { fields: [title, tipo, fecha], primary: title, sort: [fecha] }
+    fields: &proyecto
+      - { name: title, label: Título, type: string, required: true }
+      - { name: tipo, label: Tipo, type: select, required: true, options: { values: [violin, restauracion] } }
+      - { name: fecha, label: Fecha, type: date, required: true }
+      - { name: resumen, label: Resumen (una línea), type: string, required: true }
+      - { name: madera, label: Madera, type: string }
+      - { name: barniz, label: Barniz, type: string }
+      - { name: tiempo, label: Tiempo de trabajo, type: string }
+      - { name: portada, label: Foto de portada, type: image }
+      - { name: fotos, label: Fotos, type: image, list: true }
+      - { name: traduccion, label: "ID compartido (igual en ES y EN, sin espacios)", type: string, required: true }
+      - { name: body, label: Texto, type: rich-text }
+
+  - name: proyectos-en
+    label: Projects (English)
+    type: collection
+    path: src/content/proyectos/en
+    filename: '{fields.traduccion}.md'
+    view: { fields: [title, tipo, fecha], primary: title, sort: [fecha] }
+    fields: *proyecto
+
+  - name: blog-es
+    label: Blog (Español)
+    type: collection
+    path: src/content/blog/es
+    filename: '{fields.traduccion}.md'
+    view: { fields: [title, fecha], primary: title, sort: [fecha] }
+    fields: &post
+      - { name: title, label: Título, type: string, required: true }
+      - { name: fecha, label: Fecha, type: date, required: true }
+      - { name: resumen, label: Resumen (una línea), type: string, required: true }
+      - { name: portada, label: Foto de portada, type: image }
+      - { name: traduccion, label: "ID compartido (igual en ES y EN, sin espacios)", type: string, required: true }
+      - { name: body, label: Texto, type: rich-text }
+
+  - name: blog-en
+    label: Blog (English)
+    type: collection
+    path: src/content/blog/en
+    filename: '{fields.traduccion}.md'
+    view: { fields: [title, fecha], primary: title, sort: [fecha] }
+    fields: *post
+
+  - name: datos
+    label: Datos de contacto
+    type: file
+    path: src/data/site.json
+    format: json
+    fields:
+      - { name: name, label: Nombre del taller, type: string, required: true }
+      - { name: email, label: Email, type: string, required: true }
+      - { name: whatsapp, label: "WhatsApp (con código de país, ej. +54 9 11 1234 5678)", type: string, required: true }
