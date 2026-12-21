@@ -1,4 +1,6 @@
 import test from 'node:test';
+import fs from 'node:fs';
+import { spawnSync } from 'node:child_process';
 import assert from 'node:assert/strict';
 import { read, exists } from './helpers.mjs';
 
@@ -44,4 +46,18 @@ test('ficha de restauración tiene botón de reparación y puesta a punto', () =
   assert.match(read('es/proyectos/restauracion-giovanni-capalbo/index.html'), />Consultar reparación o puesta a punto</);
   assert.match(read('en/proyectos/restauracion-giovanni-capalbo/index.html'), />Ask about a repair or setup</);
   assert.match(read('en/proyectos/violin-julio-2026/index.html'), />Book a trial visit</);
+});
+
+test('ficha técnica muestra los datos completados y oculta los vacíos', () => {
+  const f = 'src/content/proyectos/es/__ficha.md';
+  fs.writeFileSync(f, '---\ntitle: Ficha prueba\ntipo: violin\nfecha: 2020-01-01\nresumen: x\nnivel: Violín 4/4 de estudio avanzado\nestado: Excelente\nestuche: Incluido\ntraduccion: ficha-prueba\n---\n');
+  try {
+    const r = spawnSync('npx', ['astro', 'build', '--outDir', '/tmp/dist-ficha'], { encoding: 'utf8' });
+    assert.equal(r.status, 0, r.stderr);
+    const html = fs.readFileSync('/tmp/dist-ficha/es/proyectos/__ficha/index.html', 'utf8');
+    for (const s of ['Tipo y nivel', 'Violín 4/4 de estudio avanzado', 'Estado general', 'Excelente', 'Estuche', 'Incluido']) assert.ok(html.includes(s), s);
+    for (const s of ['Cualidad tímbrica', 'Correcciones y reparaciones', 'Accesorios']) assert.ok(!html.includes(s), `no debería mostrar ${s}`);
+  } finally {
+    fs.rmSync(f);
+  }
 });

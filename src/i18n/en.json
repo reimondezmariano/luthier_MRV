@@ -17,7 +17,7 @@
   "projects.violin": "Violins",
   "projects.restauracion": "Restorations",
   "projects.wood": "Wood",
-  "projects.varnish": "Varnish",
+  "projects.varnish": "Varnish type",
   "projects.time": "Working time",
   "projects.back": "Back to projects",
   "projects.noPhotos": "Photos coming soon",
@@ -31,5 +31,12 @@
   "cta.violin": "Book a trial visit",
   "cta.restauracion": "Ask about a repair or setup",
   "cta.text.violin": "Hi, I'd like to book a visit to try the instrument “{title}”.",
-  "cta.text.restauracion": "Hi, I saw the “{title}” work and would like to ask about a repair or setup."
+  "cta.text.restauracion": "Hi, I saw the “{title}” work and would like to ask about a repair or setup.",
+  "projects.specs": "Specifications",
+  "projects.nivel": "Type and level",
+  "projects.estado": "Overall condition",
+  "projects.reparaciones": "Corrections and repairs",
+  "projects.accesorios": "Accessories",
+  "projects.timbre": "Tonal quality",
+  "projects.estuche": "Case"
 }

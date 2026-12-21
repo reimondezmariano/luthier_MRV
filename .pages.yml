@@ -15,8 +15,14 @@ content:
       - { name: tipo, label: Tipo, type: select, required: true, options: { values: [violin, restauracion] } }
       - { name: fecha, label: Fecha, type: date, required: true }
       - { name: resumen, label: Resumen (una línea), type: string, required: true }
+      - { name: nivel, label: Tipo y nivel de instrumento, type: string }
       - { name: madera, label: Madera, type: string }
-      - { name: barniz, label: Barniz, type: string }
+      - { name: barniz, label: Tipo de barniz, type: string }
+      - { name: estado, label: Estado general, type: string }
+      - { name: reparaciones, label: Correcciones y reparaciones, type: text }
+      - { name: accesorios, label: Tipo de accesorios, type: string }
+      - { name: timbre, label: Cualidad tímbrica, type: text }
+      - { name: estuche, label: Estuche, type: string }
       - { name: tiempo, label: Tiempo de trabajo, type: string }
       - { name: portada, label: Foto de portada, type: image }
       - { name: fotos, label: Fotos, type: image, list: true }

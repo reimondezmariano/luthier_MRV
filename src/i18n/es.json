@@ -17,7 +17,7 @@
   "projects.violin": "Violines",
   "projects.restauracion": "Restauraciones",
   "projects.wood": "Madera",
-  "projects.varnish": "Barniz",
+  "projects.varnish": "Tipo de barniz",
   "projects.time": "Tiempo de trabajo",
   "projects.back": "Volver a proyectos",
   "projects.noPhotos": "Fotos próximamente",
@@ -31,5 +31,12 @@
   "cta.violin": "Agendar visita para prueba",
   "cta.restauracion": "Consultar reparación o puesta a punto",
   "cta.text.violin": "Hola, me gustaría agendar una visita para probar el instrumento «{title}».",
-  "cta.text.restauracion": "Hola, vi el trabajo «{title}» y quería consultar por una reparación o puesta a punto."
+  "cta.text.restauracion": "Hola, vi el trabajo «{title}» y quería consultar por una reparación o puesta a punto.",
+  "projects.specs": "Ficha técnica",
+  "projects.nivel": "Tipo y nivel",
+  "projects.estado": "Estado general",
+  "projects.reparaciones": "Correcciones y reparaciones",
+  "projects.accesorios": "Accesorios",
+  "projects.timbre": "Cualidad tímbrica",
+  "projects.estuche": "Estuche"
 }

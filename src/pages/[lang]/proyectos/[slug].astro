@@ -23,7 +23,11 @@ const tr = await getTranslation('proyectos', entry, otherLang(lang));
 const alt = tr ? localePath(otherLang(lang), `proyectos/${entrySlug(tr)}/`) : undefined;
 const d = entry.data;
 const ctaHref = waLink(site.whatsapp, t(lang, `cta.text.${d.tipo}`).replace('{title}', d.title));
-const detalles = [['projects.wood', d.madera], ['projects.varnish', d.barniz], ['projects.time', d.tiempo]].filter(([, v]) => v);
+const detalles = [
+  ['projects.nivel', d.nivel], ['projects.wood', d.madera], ['projects.varnish', d.barniz],
+  ['projects.estado', d.estado], ['projects.reparaciones', d.reparaciones], ['projects.accesorios', d.accesorios],
+  ['projects.timbre', d.timbre], ['projects.estuche', d.estuche], ['projects.time', d.tiempo],
+].filter(([, v]) => v);
 ---
 <Base lang={lang} title={d.title} alt={alt} description={d.resumen}>
   <article class="wrap">
@@ -34,6 +38,7 @@ const detalles = [['projects.wood', d.madera], ['projects.varnish', d.barniz], [
       <div class="prose"><Content /></div>
       <aside>
         {detalles.length > 0 && (
+          <h2 class="specs">{t(lang, 'projects.specs')}</h2>
           <dl>{detalles.map(([k, v]) => <><dt>{t(lang, k as string)}</dt><dd>{v}</dd></>)}</dl>
         )}
         <a class="btn solid cta" href={ctaHref} target="_blank" rel="noopener">{t(lang, `cta.${d.tipo}`)}</a>
@@ -46,6 +51,8 @@ const detalles = [['projects.wood', d.madera], ['projects.varnish', d.barniz], [
 <style>
   .intro { display: grid; gap: 2rem; grid-template-columns: 1fr; margin-bottom: 2.5rem; }
   @media (min-width: 860px) { .intro { grid-template-columns: 2fr 1fr; } }
+  .specs { font-size: 1.3rem; margin: 0 0 .4rem; }
+  dd { white-space: pre-line; }
   .cta { margin-top: 1.5rem; }
   .cta-end { text-align: center; margin: 2.5rem 0 0; }
   dl { margin: 0; border-left: 2px solid var(--accent); padding-left: 1.2rem; }
