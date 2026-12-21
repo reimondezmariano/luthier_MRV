@@ -2,6 +2,7 @@
 title: Sobre mí
 fecha: 2026-12-01
 resumen: Cómo empecé en la lutería y qué busco en cada instrumento.
+portada: ../../../assets/proyectos/violin-julio-2026/01.jpg
 traduccion: sobre-mi
 ---
 <!-- TEXTO DE EJEMPLO -->

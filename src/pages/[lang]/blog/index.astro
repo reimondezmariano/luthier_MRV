@@ -1,0 +1,15 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PostCard from '../../../components/PostCard.astro';
+import { langs, t, type Lang } from '../../../lib/i18n';
+import { getByLang } from '../../../lib/content';
+export function getStaticPaths() { return langs.map((lang) => ({ params: { lang } })); }
+const lang = Astro.params.lang as Lang;
+const posts = await getByLang('blog', lang);
+---
+<Base lang={lang} title={t(lang, 'blog.title')}>
+  <section class="wrap prose">
+    <h1>{t(lang, 'blog.title')}</h1>
+    {posts.map((p) => <PostCard entry={p} lang={lang} />)}
+  </section>
+</Base>

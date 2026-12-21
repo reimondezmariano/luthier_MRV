@@ -2,6 +2,7 @@
 title: About me
 fecha: 2026-12-01
 resumen: How I started in violin making and what I look for in every instrument.
+portada: ../../../assets/proyectos/violin-julio-2026/01.jpg
 traduccion: sobre-mi
 ---
 <!-- SAMPLE TEXT -->

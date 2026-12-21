@@ -1,0 +1,23 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { t, localePath, formatDate, type Lang } from '../lib/i18n';
+import { entrySlug } from '../lib/content';
+interface Props { entry: CollectionEntry<'blog'>; lang: Lang }
+const { entry, lang } = Astro.props;
+const href = localePath(lang, `blog/${entrySlug(entry)}/`);
+---
+<article class="post">
+  {entry.data.portada && <a href={href}><Image src={entry.data.portada} alt={entry.data.title} width={600} /></a>}
+  <span class="eyebrow">{formatDate(lang, entry.data.fecha)}</span>
+  <h3><a href={href}>{entry.data.title}</a></h3>
+  <p>{entry.data.resumen}</p>
+  <a class="more" href={href}>{t(lang, 'home.readMore')} →</a>
+</article>
+<style>
+  .post { border-top: 1px solid var(--line); padding: 1.5rem 0; }
+  h3 { font-size: 1.8rem; margin: .2em 0; }
+  h3 a { color: var(--ink); text-decoration: none; }
+  p { color: var(--muted); margin: .3em 0 .6em; }
+  .more { font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; }
+</style>
