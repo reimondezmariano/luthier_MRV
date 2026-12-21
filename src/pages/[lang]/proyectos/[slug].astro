@@ -2,6 +2,8 @@
 import { render } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import Gallery from '../../../components/Gallery.astro';
+import site from '../../../data/site.json';
+import { waLink } from '../../../lib/whatsapp.js';
 import { langs, t, localePath, otherLang, type Lang } from '../../../lib/i18n';
 import { getByLang, getTranslation, entrySlug } from '../../../lib/content';
 
@@ -20,6 +22,7 @@ const { Content } = await render(entry);
 const tr = await getTranslation('proyectos', entry, otherLang(lang));
 const alt = tr ? localePath(otherLang(lang), `proyectos/${entrySlug(tr)}/`) : undefined;
 const d = entry.data;
+const ctaHref = waLink(site.whatsapp, t(lang, `cta.text.${d.tipo}`).replace('{title}', d.title));
 const detalles = [['projects.wood', d.madera], ['projects.varnish', d.barniz], ['projects.time', d.tiempo]].filter(([, v]) => v);
 ---
 <Base lang={lang} title={d.title} alt={alt} description={d.resumen}>
@@ -29,16 +32,22 @@ const detalles = [['projects.wood', d.madera], ['projects.varnish', d.barniz], [
     <h1>{d.title}</h1>
     <div class="intro">
       <div class="prose"><Content /></div>
-      {detalles.length > 0 && (
-        <dl>{detalles.map(([k, v]) => <><dt>{t(lang, k as string)}</dt><dd>{v}</dd></>)}</dl>
-      )}
+      <aside>
+        {detalles.length > 0 && (
+          <dl>{detalles.map(([k, v]) => <><dt>{t(lang, k as string)}</dt><dd>{v}</dd></>)}</dl>
+        )}
+        <a class="btn solid cta" href={ctaHref} target="_blank" rel="noopener">{t(lang, `cta.${d.tipo}`)}</a>
+      </aside>
     </div>
     <Gallery fotos={d.fotos} alt={d.title} emptyText={t(lang, 'projects.noPhotos')} />
+    <p class="cta-end"><a class="btn solid" href={ctaHref} target="_blank" rel="noopener">{t(lang, `cta.${d.tipo}`)}</a></p>
   </article>
 </Base>
 <style>
   .intro { display: grid; gap: 2rem; grid-template-columns: 1fr; margin-bottom: 2.5rem; }
   @media (min-width: 860px) { .intro { grid-template-columns: 2fr 1fr; } }
+  .cta { margin-top: 1.5rem; }
+  .cta-end { text-align: center; margin: 2.5rem 0 0; }
   dl { margin: 0; border-left: 2px solid var(--accent); padding-left: 1.2rem; }
   dt { text-transform: uppercase; letter-spacing: .12em; font-size: .72rem; color: var(--muted); margin-top: .8rem; }
   dd { margin: .1rem 0 0; font-family: var(--serif); font-size: 1.25rem; }

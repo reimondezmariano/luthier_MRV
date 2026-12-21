@@ -27,5 +27,9 @@
   "contact.intro": "¿Te interesa un violín, una restauración o tenés una consulta? Escribime.",
   "contact.email": "Email",
   "contact.whatsapp": "WhatsApp",
-  "footer.rights": "Todos los derechos reservados"
+  "footer.rights": "Todos los derechos reservados",
+  "cta.violin": "Agendar visita para prueba",
+  "cta.restauracion": "Consultar reparación o puesta a punto",
+  "cta.text.violin": "Hola, me gustaría agendar una visita para probar el instrumento «{title}».",
+  "cta.text.restauracion": "Hola, vi el trabajo «{title}» y quería consultar por una reparación o puesta a punto."
 }

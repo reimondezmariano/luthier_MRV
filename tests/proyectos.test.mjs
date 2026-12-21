@@ -33,3 +33,15 @@ test('ficha EN existe en inglés', () => {
   const html = read('en/proyectos/violin-agosto-2026/index.html');
   assert.match(html, /Wood/);
 });
+
+test('ficha de violín tiene botón "Agendar visita para prueba" a WhatsApp con el nombre del instrumento', () => {
+  const html = read('es/proyectos/violin-julio-2026/index.html');
+  assert.match(html, /class="btn solid cta"[^>]*href="https:\/\/wa\.me\/\d+\?text=[^"]*Viol%C3%ADn%20julio%202026/);
+  assert.match(html, />Agendar visita para prueba</);
+});
+
+test('ficha de restauración tiene botón de reparación y puesta a punto', () => {
+  assert.match(read('es/proyectos/restauracion-giovanni-capalbo/index.html'), />Consultar reparación o puesta a punto</);
+  assert.match(read('en/proyectos/restauracion-giovanni-capalbo/index.html'), />Ask about a repair or setup</);
+  assert.match(read('en/proyectos/violin-julio-2026/index.html'), />Book a trial visit</);
+});
