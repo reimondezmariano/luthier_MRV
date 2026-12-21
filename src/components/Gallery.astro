@@ -1,0 +1,40 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+interface Props { fotos: ImageMetadata[]; alt: string; emptyText: string }
+const { fotos, alt, emptyText } = Astro.props;
+---
+{fotos.length === 0
+  ? <div class="ph empty">{emptyText}</div>
+  : <div class="gal">
+      {fotos.map((f, i) => (
+        <a href={f.src} class="item" data-i={i}>
+          <Image src={f} alt={`${alt} — ${i + 1}`} width={700} quality={75} loading={i < 2 ? 'eager' : 'lazy'} />
+        </a>
+      ))}
+    </div>}
+<dialog class="lb"><button class="close" aria-label="Cerrar">×</button><img alt="" /></dialog>
+<script>
+  const dlg = document.querySelector<HTMLDialogElement>('dialog.lb');
+  const big = dlg?.querySelector('img');
+  document.querySelectorAll<HTMLAnchorElement>('.gal .item').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      if (!dlg || !big || !dlg.showModal) return;
+      e.preventDefault();
+      big.src = a.href;
+      big.alt = a.querySelector('img')?.alt ?? '';
+      dlg.showModal();
+    });
+  });
+  dlg?.addEventListener('click', () => dlg.close());
+</script>
+<style>
+  .gal { columns: 3 260px; column-gap: 1rem; }
+  .item { display: block; margin: 0 0 1rem; break-inside: avoid; }
+  .item img { width: 100%; }
+  .empty { aspect-ratio: 16/9; }
+  dialog { border: 0; padding: 0; background: transparent; max-width: 95vw; max-height: 95vh; }
+  dialog::backdrop { background: rgba(20, 16, 14, .9); }
+  dialog img { max-width: 95vw; max-height: 92vh; object-fit: contain; }
+  .close { position: fixed; top: .5rem; right: 1rem; font-size: 2.5rem; color: #fff; background: none; border: 0; cursor: pointer; }
+</style>

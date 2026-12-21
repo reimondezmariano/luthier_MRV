@@ -7,10 +7,10 @@ madera: Abeto (tapa) y arce (fondo, aros y voluta)
 barniz: Barniz al aceite aplicado a mano
 portada: ../../../assets/proyectos/violin-julio-2026/02.jpg
 fotos:
-  - ../../../assets/proyectos/violin-julio-2026/1.jpg
-  - ../../../assets/proyectos/violin-julio-2026/2.jpg
-  - ../../../assets/proyectos/violin-julio-2026/3.jpg
-  - ../../../assets/proyectos/violin-julio-2026/4.jpg
+  - ../../../assets/proyectos/violin-julio-2026/01.jpg
+  - ../../../assets/proyectos/violin-julio-2026/02.jpg
+  - ../../../assets/proyectos/violin-julio-2026/03.jpg
+  - ../../../assets/proyectos/violin-julio-2026/04.jpg
 traduccion: violin-julio-2026
 ---
 <!-- TEXTO DE EJEMPLO -->

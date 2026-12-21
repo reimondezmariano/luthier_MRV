@@ -1,0 +1,17 @@
+---
+import Base from '../../../layouts/Base.astro';
+import ProjectCard from '../../../components/ProjectCard.astro';
+import TypeFilter from '../../../components/TypeFilter.astro';
+import { langs, t, type Lang } from '../../../lib/i18n';
+import { getByLang } from '../../../lib/content';
+export function getStaticPaths() { return langs.map((lang) => ({ params: { lang } })); }
+const lang = Astro.params.lang as Lang;
+const items = await getByLang('proyectos', lang);
+---
+<Base lang={lang} title={t(lang, 'projects.title')}>
+  <section class="wrap">
+    <h1>{t(lang, 'projects.title')}</h1>
+    <TypeFilter lang={lang} />
+    <div class="grid">{items.map((e) => <ProjectCard entry={e} lang={lang} />)}</div>
+  </section>
+</Base>

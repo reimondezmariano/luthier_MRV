@@ -1,0 +1,45 @@
+---
+import { render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import Gallery from '../../../components/Gallery.astro';
+import { langs, t, localePath, otherLang, type Lang } from '../../../lib/i18n';
+import { getByLang, getTranslation, entrySlug } from '../../../lib/content';
+
+export async function getStaticPaths() {
+  const paths = [];
+  for (const lang of langs) {
+    for (const entry of await getByLang('proyectos', lang)) {
+      paths.push({ params: { lang, slug: entrySlug(entry) }, props: { entry } });
+    }
+  }
+  return paths;
+}
+const lang = Astro.params.lang as Lang;
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const tr = await getTranslation('proyectos', entry, otherLang(lang));
+const alt = tr ? localePath(otherLang(lang), `proyectos/${entrySlug(tr)}/`) : undefined;
+const d = entry.data;
+const detalles = [['projects.wood', d.madera], ['projects.varnish', d.barniz], ['projects.time', d.tiempo]].filter(([, v]) => v);
+---
+<Base lang={lang} title={d.title} alt={alt} description={d.resumen}>
+  <article class="wrap">
+    <p><a href={localePath(lang, 'proyectos/')}>← {t(lang, 'projects.back')}</a></p>
+    <span class="eyebrow">{t(lang, `projects.${d.tipo}`)}</span>
+    <h1>{d.title}</h1>
+    <div class="intro">
+      <div class="prose"><Content /></div>
+      {detalles.length > 0 && (
+        <dl>{detalles.map(([k, v]) => <><dt>{t(lang, k as string)}</dt><dd>{v}</dd></>)}</dl>
+      )}
+    </div>
+    <Gallery fotos={d.fotos} alt={d.title} emptyText={t(lang, 'projects.noPhotos')} />
+  </article>
+</Base>
+<style>
+  .intro { display: grid; gap: 2rem; grid-template-columns: 1fr; margin-bottom: 2.5rem; }
+  @media (min-width: 860px) { .intro { grid-template-columns: 2fr 1fr; } }
+  dl { margin: 0; border-left: 2px solid var(--accent); padding-left: 1.2rem; }
+  dt { text-transform: uppercase; letter-spacing: .12em; font-size: .72rem; color: var(--muted); margin-top: .8rem; }
+  dd { margin: .1rem 0 0; font-family: var(--serif); font-size: 1.25rem; }
+</style>

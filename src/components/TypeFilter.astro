@@ -1,0 +1,30 @@
+---
+import { t, type Lang } from '../lib/i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const opts = [['todos', 'projects.all'], ['violin', 'projects.violin'], ['restauracion', 'projects.restauracion']];
+---
+<div class="filtro" hidden role="group">
+  {opts.map(([v, k], i) => <button type="button" data-filtro={v} aria-pressed={i === 0 ? 'true' : 'false'}>{t(lang, k)}</button>)}
+</div>
+<script>
+  const box = document.querySelector<HTMLElement>('.filtro');
+  if (box) {
+    box.hidden = false;
+    const cards = document.querySelectorAll<HTMLElement>('[data-tipo]');
+    box.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest('button');
+      if (!btn) return;
+      const v = btn.dataset.filtro;
+      box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      cards.forEach((c) => { c.style.display = v === 'todos' || c.dataset.tipo === v ? '' : 'none'; });
+    });
+  }
+</script>
+<style>
+  .filtro { display: flex; gap: .5rem; flex-wrap: wrap; margin: 0 0 1.5rem; }
+  .filtro[hidden] { display: none; }
+  button { font: inherit; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; padding: .5em 1em;
+    border: 1px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; border-radius: 2px; }
+  button[aria-pressed='true'] { border-color: var(--accent); color: var(--accent); }
+</style>

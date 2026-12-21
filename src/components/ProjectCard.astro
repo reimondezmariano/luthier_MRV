@@ -1,0 +1,25 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { t, localePath, type Lang } from '../lib/i18n';
+import { entrySlug } from '../lib/content';
+interface Props { entry: CollectionEntry<'proyectos'>; lang: Lang }
+const { entry, lang } = Astro.props;
+const cover = entry.data.portada ?? entry.data.fotos[0];
+---
+<article class="card" data-tipo={entry.data.tipo}>
+  <a href={localePath(lang, `proyectos/${entrySlug(entry)}/`)}>
+    {cover
+      ? <Image src={cover} alt={entry.data.title} width={600} quality={75} />
+      : <div class="ph">{t(lang, 'projects.noPhotos')}</div>}
+    <div class="body">
+      <span class="eyebrow">{t(lang, `projects.${entry.data.tipo}`)}</span>
+      <h3>{entry.data.title}</h3>
+      <p>{entry.data.resumen}</p>
+    </div>
+  </a>
+</article>
+<style>
+  article a { text-decoration: none; color: inherit; display: block; }
+  p { margin: .3em 0 0; color: var(--muted); font-size: .95rem; }
+</style>
