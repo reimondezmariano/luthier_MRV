@@ -1,10 +1,49 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import PostCard from '../../components/PostCard.astro';
 import site from '../../data/site.json';
-import { langs, t, type Lang } from '../../lib/i18n';
+import { waLink } from '../../lib/whatsapp.js';
+import { langs, t, localePath, type Lang } from '../../lib/i18n';
+import { getByLang } from '../../lib/content';
+import hero from '../../assets/proyectos/violin-agosto-2026/03.jpg';
 export function getStaticPaths() { return langs.map((lang) => ({ params: { lang } })); }
 const lang = Astro.params.lang as Lang;
+const proyectos = (await getByLang('proyectos', lang)).slice(0, 3);
+const [post] = await getByLang('blog', lang);
 ---
 <Base lang={lang} title={site.name}>
-  <section class="wrap"><h1>{t(lang, 'home.tagline')}</h1></section>
+  <section class="hero">
+    <Image src={hero} alt={t(lang, 'home.tagline')} width={1600} loading="eager" class="bg" />
+    <div class="wrap txt">
+      <span class="eyebrow">{site.name}</span>
+      <h1>{t(lang, 'home.tagline')}</h1>
+      <p>{t(lang, 'home.intro')}</p>
+      <div class="ctas">
+        <a class="btn solid" href={localePath(lang, 'proyectos/')}>{t(lang, 'home.seeProjects')}</a>
+        <a class="btn light" href={waLink(site.whatsapp, t(lang, 'wa.text'))} target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+  </section>
+  <section class="wrap">
+    <h2>{t(lang, 'home.latestProjects')}</h2>
+    <div class="grid">{proyectos.map((e) => <ProjectCard entry={e} lang={lang} />)}</div>
+  </section>
+  {post && (
+    <section class="wrap prose">
+      <h2>{t(lang, 'home.latestPost')}</h2>
+      <PostCard entry={post} lang={lang} />
+    </section>
+  )}
 </Base>
+<style>
+  .hero { position: relative; min-height: 78vh; display: flex; align-items: flex-end; color: #fff; overflow: hidden; padding: 0; }
+  .hero :global(.bg) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
+  .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(25,18,14,.85), rgba(25,18,14,.15) 60%); }
+  .txt { position: relative; z-index: 1; padding: 3rem 0 3.5rem; max-width: 720px; margin-left: max(4vw, calc((100vw - 1100px) / 2)); }
+  .txt .eyebrow { color: #e9dccb; }
+  .txt p { font-size: 1.1rem; color: #f1e9df; }
+  .ctas { display: flex; gap: .8rem; flex-wrap: wrap; margin-top: 1.2rem; }
+  .btn.light { border-color: #fff; color: #fff; }
+</style>

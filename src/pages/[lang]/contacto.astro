@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import site from '../../data/site.json';
+import { waLink } from '../../lib/whatsapp.js';
+import { langs, t, type Lang } from '../../lib/i18n';
+export function getStaticPaths() { return langs.map((lang) => ({ params: { lang } })); }
+const lang = Astro.params.lang as Lang;
+---
+<Base lang={lang} title={t(lang, 'contact.title')}>
+  <section class="wrap prose">
+    <h1>{t(lang, 'contact.title')}</h1>
+    <p>{t(lang, 'contact.intro')}</p>
+    <div class="ways">
+      <a class="way" href={`mailto:${site.email}`}>
+        <span class="eyebrow">{t(lang, 'contact.email')}</span>
+        <strong>{site.email}</strong>
+      </a>
+      <a class="way" href={waLink(site.whatsapp, t(lang, 'wa.text'))} target="_blank" rel="noopener">
+        <span class="eyebrow">{t(lang, 'contact.whatsapp')}</span>
+        <strong>{site.whatsapp}</strong>
+      </a>
+    </div>
+  </section>
+</Base>
+<style>
+  .ways { display: grid; gap: 1rem; margin-top: 2rem; }
+  .way { display: block; padding: 1.4rem 1.6rem; background: #fff; border: 1px solid var(--line); text-decoration: none; color: var(--ink); }
+  .way:hover { border-color: var(--accent); }
+  strong { display: block; font-family: var(--serif); font-size: 1.6rem; font-weight: 600; margin-top: .2rem; word-break: break-word; }
+</style>
