@@ -33,3 +33,10 @@ test('build con BASE de subruta prefija enlaces e imágenes', () => {
   assert.match(html, /src="\/web-luthier\/_astro\//);
   assert.doesNotMatch(html, /href="\/es\//);
 });
+
+test('el deploy toma la subruta de GitHub Pages (sirve también para <usuario>.github.io)', () => {
+  const wf = fs.readFileSync('.github/workflows/deploy.yml', 'utf8');
+  assert.match(wf, /actions\/configure-pages@v5/);
+  assert.match(wf, /BASE: \$\{\{ steps\.pages\.outputs\.base_path \}\}\//);
+  assert.doesNotMatch(wf, /github\.event\.repository\.name/);
+});

@@ -29,4 +29,4 @@ node scripts/importar-fotos.mjs <carpeta> <slug> --recorte 0.06   # importar y a
 
 1. Crear un repositorio en GitHub y subir este código a la rama `main`.
 2. En el repositorio: Settings → Pages → Source: **GitHub Actions**.
-3. La web queda en `https://<usuario>.github.io/<repositorio>/`.
+3. Si el repositorio se llama `<usuario>.github.io`, la web queda en `https://<usuario>.github.io/`. Con cualquier otro nombre, en `https://<usuario>.github.io/<repositorio>/`.

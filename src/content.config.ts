@@ -11,8 +11,8 @@ const proyectos = defineCollection({
     madera: z.string().optional(),
     barniz: z.string().optional(),
     tiempo: z.string().optional(),
-    portada: image().optional(),
-    fotos: z.array(image()).default([]),
+    portada: image().nullish(),
+    fotos: z.array(image()).nullish().transform((v) => v ?? []),
     traduccion: z.string(),
   }),
 });
@@ -23,7 +23,7 @@ const blog = defineCollection({
     title: z.string(),
     fecha: z.coerce.date(),
     resumen: z.string(),
-    portada: image().optional(),
+    portada: image().nullish(),
     traduccion: z.string(),
   }),
 });
