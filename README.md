@@ -16,6 +16,10 @@ Se publica gratis en GitHub Pages y se edita desde el navegador con Pages CMS.
 
 Las fotos se suben desde el mismo editor. Conviene que no pasen de 2–3 MB.
 
+**Ubicación en las fotos:** la web publica copias sin datos ocultos, pero el archivo original
+queda en este repositorio, que es público. Antes de sacar fotos, desactivar la ubicación en la
+cámara del celular, o limpiarlas con `scripts/importar-fotos.mjs`.
+
 ## Para desarrollo
 
 ```bash

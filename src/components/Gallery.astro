@@ -1,19 +1,21 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
-interface Props { fotos: ImageMetadata[]; alt: string; emptyText: string }
-const { fotos, alt, emptyText } = Astro.props;
+interface Props { fotos: ImageMetadata[]; alt: string; emptyText: string; closeText: string }
+const { fotos, alt, emptyText, closeText } = Astro.props;
+// Nunca enlazar f.src: es el archivo original y puede llevar la ubicación GPS del celular.
+const grandes = await Promise.all(fotos.map((f) => getImage({ src: f, width: Math.min(1800, f.width), quality: 80 })));
 ---
 {fotos.length === 0
   ? <div class="ph empty">{emptyText}</div>
   : <div class="gal">
       {fotos.map((f, i) => (
-        <a href={f.src} class="item" data-i={i}>
+        <a href={grandes[i].src} class="item" data-i={i}>
           <Image src={f} alt={`${alt} — ${i + 1}`} width={700} quality={75} loading={i < 2 ? 'eager' : 'lazy'} />
         </a>
       ))}
     </div>}
-<dialog class="lb"><button class="close" aria-label="Cerrar">×</button><img alt="" /></dialog>
+<dialog class="lb"><button class="close" aria-label={closeText}>×</button><img alt="" /></dialog>
 <script>
   const dlg = document.querySelector<HTMLDialogElement>('dialog.lb');
   const big = dlg?.querySelector('img');

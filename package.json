@@ -8,7 +8,9 @@
     "test": "node --test --test-concurrency=1 tests/*.test.mjs"
   },
   "dependencies": {
-    "astro": "^5.18.2",
+    "@fontsource/cormorant-garamond": "^5.3.1",
+    "@fontsource/inter": "^5.3.2",
+    "astro": "^7.5.3",
     "sharp": "^0.35.6",
     "yaml": "^2.9.1"
   }

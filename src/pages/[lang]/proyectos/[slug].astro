@@ -44,7 +44,7 @@ const detalles = [
         <a class="btn solid cta" href={ctaHref} target="_blank" rel="noopener">{t(lang, `cta.${d.tipo}`)}</a>
       </aside>
     </div>
-    <Gallery fotos={d.fotos} alt={d.title} emptyText={t(lang, 'projects.noPhotos')} />
+    <Gallery fotos={d.fotos} alt={d.title} emptyText={t(lang, 'projects.noPhotos')} closeText={t(lang, 'gallery.close')} />
     <p class="cta-end"><a class="btn solid" href={ctaHref} target="_blank" rel="noopener">{t(lang, `cta.${d.tipo}`)}</a></p>
   </article>
 </Base>

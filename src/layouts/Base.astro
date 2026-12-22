@@ -1,4 +1,8 @@
 ---
+import '@fontsource/cormorant-garamond/latin-500.css';
+import '@fontsource/cormorant-garamond/latin-600.css';
+import '@fontsource/inter/latin-400.css';
+import '@fontsource/inter/latin-500.css';
 import '../styles/global.css';
 import site from '../data/site.json';
 import Nav from '../components/Nav.astro';
@@ -13,10 +17,9 @@ const fullTitle = title === site.name ? title : `${title} · ${site.name}`;
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>{fullTitle}</title>
   <meta name="description" content={description ?? t(lang, 'home.tagline')} />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500&display=swap" />
 </head>
 <body>
   <Nav lang={lang} alt={alt} />
