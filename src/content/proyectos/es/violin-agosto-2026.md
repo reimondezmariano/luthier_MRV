@@ -2,7 +2,8 @@
 title: Violín agosto 2026
 tipo: violin
 fecha: 2026-08-31
-resumen: Violín construido a mano en el taller, terminado en agosto de 2026.
+resumen: Violín corregido en el taller, terminado en agosto de 2026.
+nivel: Estudiante avanzado +++
 madera: Abeto (tapa) y arce (fondo, aros y voluta)
 barniz: Barniz al aceite aplicado a mano
 reparaciones: |-
