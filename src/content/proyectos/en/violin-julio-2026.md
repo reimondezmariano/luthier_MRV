@@ -4,7 +4,13 @@ tipo: violin
 fecha: 2026-07-31
 resumen: Handmade violin built in the workshop, finished in July 2026.
 madera: Spruce (top) and maple (back, ribs and scroll)
-barniz: Hand-applied oil varnish
+barniz: Lustre francés a goma laca nuevo
+estado: Excelente
+reparaciones: |-
+  * Espesores corregidos
+  * Barra armónica nueva
+  * Corrección de proyección de mango y rectificado de tastiera
+  * Puesta a punto profesional (puente-cejilla-alma)
 portada: ../../../assets/proyectos/violin-julio-2026/02.jpg
 fotos:
   - ../../../assets/proyectos/violin-julio-2026/01.jpg
