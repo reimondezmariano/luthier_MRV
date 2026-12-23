@@ -2,9 +2,11 @@
 title: Violin August 2026
 tipo: violin
 fecha: 2026-08-31
-resumen: Handmade violin built in the workshop, finished in August 2026.
+resumen: Handmade violin refurbished in the workshop, finished in August 2026.
 madera: Spruce (top) and maple (back, ribs and scroll)
-barniz: Hand-applied oil varnish
+barniz: French polish - Shellac
+estado: Excellent
+accesorios: Ebony
 portada: ../../../assets/proyectos/violin-agosto-2026/01.jpg
 fotos:
   - ../../../assets/proyectos/violin-agosto-2026/01.jpg
