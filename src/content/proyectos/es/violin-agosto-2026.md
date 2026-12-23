@@ -5,6 +5,13 @@ fecha: 2026-08-31
 resumen: Violín construido a mano en el taller, terminado en agosto de 2026.
 madera: Abeto (tapa) y arce (fondo, aros y voluta)
 barniz: Barniz al aceite aplicado a mano
+reparaciones: |-
+  * Espesores corregidos
+  * Barra armónica nueva
+  * Corrección de proyección de mango y rectificado de tastiera
+  * Puesta a punto profesional (puente-cejilla-alma)
+accesorios: Ebano
+timbre: Oscuro - Complejo - buen volumen
 portada: ../../../assets/proyectos/violin-agosto-2026/01.jpg
 fotos:
   - ../../../assets/proyectos/violin-agosto-2026/01.jpg
@@ -15,4 +22,4 @@ traduccion: violin-agosto-2026
 ---
 <!-- TEXTO DE EJEMPLO -->
 
-Violín de construcción propia, terminado en agosto de 2026. Tapa de abeto y fondo de arce flameado, con barniz aplicado a mano capa por capa.
+Violín de estudio avanzado corregido, terminado en agosto de 2026. Tapa de abeto y fondo de arce flameado de una sola pieza, con lustre de goma laca.
