@@ -9,6 +9,7 @@ Se publica gratis en GitHub Pages y se edita desde el navegador con Pages CMS.
 2. Elegir el repositorio. A la izquierda aparecen:
    - **Proyectos (Español)** / **Projects (English)**
    - **Blog (Español)** / **Blog (English)**
+   - **Textos de inicio (Español)** / **Home texts (English)** (título y párrafo de la portada)
    - **Datos de contacto** (nombre, email, WhatsApp)
 3. Para un proyecto nuevo: crear la ficha en español y después la de inglés.
    El campo **ID compartido** tiene que ser igual en las dos (ej. `violin-marzo-2027`), así el selector de idioma las une.

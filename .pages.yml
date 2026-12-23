@@ -68,3 +68,21 @@ content:
       - { name: name, label: Nombre del taller, type: string, required: true }
       - { name: email, label: Email, type: string, required: true }
       - { name: whatsapp, label: "WhatsApp (con código de país, ej. +54 9 11 1234 5678)", type: string, required: true }
+
+  - name: inicio-es
+    label: Textos de inicio (Español)
+    type: file
+    path: src/data/inicio-es.json
+    format: json
+    fields:
+      - { name: titulo, label: Título, type: string, required: true }
+      - { name: parrafo, label: Párrafo, type: text, required: true }
+
+  - name: inicio-en
+    label: Home texts (English)
+    type: file
+    path: src/data/inicio-en.json
+    format: json
+    fields:
+      - { name: titulo, label: Title, type: string, required: true }
+      - { name: parrafo, label: Paragraph, type: text, required: true }

@@ -27,3 +27,19 @@ test('ninguna cadena de UI en español aparece en las páginas EN', () => {
     }
   }
 });
+
+test('título y párrafo de inicio salen de los archivos que edita Pages CMS', async () => {
+  const { default: YAML } = await import('yaml');
+  const cfg = YAML.parse(fs.readFileSync('.pages.yml', 'utf8'));
+  for (const lang of ['es', 'en']) {
+    const c = cfg.content.find((x) => x.name === `inicio-${lang}`);
+    const d = JSON.parse(fs.readFileSync(c.path, 'utf8'));
+    assert.deepEqual(c.fields.map((f) => f.name), ['titulo', 'parrafo']);
+    const html = read(`${lang}/index.html`);
+    assert.ok(html.includes(d.titulo) && html.includes(d.parrafo), lang);
+  }
+});
+
+test('publicar no depende de pruebas atadas al contenido', () => {
+  assert.doesNotMatch(fs.readFileSync('.github/workflows/deploy.yml', 'utf8'), /npm test/);
+});

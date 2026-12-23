@@ -1,9 +1,15 @@
 import es from '../i18n/es.json';
 import en from '../i18n/en.json';
+import inicioEs from '../data/inicio-es.json';
+import inicioEn from '../data/inicio-en.json';
 
 export type Lang = 'es' | 'en';
 export const langs: Lang[] = ['es', 'en'];
-const dict: Record<Lang, Record<string, string>> = { es, en };
+// Los textos de inicio están aparte para poder cambiarlos desde Pages CMS.
+const dict: Record<Lang, Record<string, string>> = {
+  es: { ...es, 'home.tagline': inicioEs.titulo, 'home.intro': inicioEs.parrafo },
+  en: { ...en, 'home.tagline': inicioEn.titulo, 'home.intro': inicioEn.parrafo },
+};
 
 export function t(lang: Lang, key: string): string {
   return dict[lang][key] ?? dict.es[key] ?? key;
