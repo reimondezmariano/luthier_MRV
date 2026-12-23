@@ -5,7 +5,8 @@ fecha: 2026-08-31
 resumen: Violín corregido en el taller, terminado en agosto de 2026.
 nivel: Estudiante avanzado +++
 madera: Abeto (tapa) y arce (fondo, aros y voluta)
-barniz: Barniz al aceite aplicado a mano
+barniz: Lustre francés a goma laca
+estado: Excelente
 reparaciones: |-
   * Espesores corregidos
   * Barra armónica nueva
@@ -13,6 +14,7 @@ reparaciones: |-
   * Puesta a punto profesional (puente-cejilla-alma)
 accesorios: Ebano
 timbre: Oscuro - Complejo - buen volumen
+estuche: semirrígido rectangular nuevo
 portada: ../../../assets/proyectos/violin-agosto-2026/01.jpg
 fotos:
   - ../../../assets/proyectos/violin-agosto-2026/01.jpg
