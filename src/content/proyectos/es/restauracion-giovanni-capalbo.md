@@ -2,7 +2,14 @@
 title: Restauración Giovanni Capalbo
 tipo: restauracion
 fecha: 2026-11-16
-resumen: Restauración completa de un violín antiguo, desde la apertura de la tapa hasta el ajuste final.
+resumen: >-
+  Restauración completa de un violín antiguo, desde la apertura de la tapa hasta
+  el ajuste final.
+nivel: De Autor - Profesional de grado alto
+madera: Tradicionales - fondo de una pieza
+barniz: al alcohol con resinas
+estado: Muy bueno
+accesorios: Ebano y cejilla de hueso
 tiempo: Septiembre – noviembre 2026
 portada: ../../../assets/proyectos/restauracion-giovanni-capalbo/14.jpg
 fotos:
