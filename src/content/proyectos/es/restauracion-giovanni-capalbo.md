@@ -10,6 +10,7 @@ madera: Tradicionales - fondo de una pieza
 barniz: al alcohol con resinas
 estado: Muy bueno
 accesorios: Ebano y cejilla de hueso
+timbre: sonido liviano, elegante y parejo, buena proyección, buen pedal y balance
 tiempo: Septiembre – noviembre 2026
 portada: ../../../assets/proyectos/restauracion-giovanni-capalbo/14.jpg
 fotos:
